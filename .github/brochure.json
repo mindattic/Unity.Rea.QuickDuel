@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "QuickDuel",
+  "kind": "game",
+  "tagline": "Two duelists wait. Whoever strikes first wins.",
+  "summary": "A Unity 6 reaction duel rebuilt from the heart of the 2013 GameMaker game Bushido Coda: a standoff of unknown length, a flash and a drawn blade, and one keypress that decides the round to the millisecond.",
+  "pitchTitle": "One moment, nothing else",
+  "pitch": [
+    "QuickDuel strips a samurai duel down to the only part that matters. A Get Ready beat, a 3-2-1 countdown, then a standoff that lasts anywhere from 3 to 6.5 seconds. The screen flashes, a blade is drawn, and both players hit their key. The faster reaction wins. Strike before the cue and you lose the round outright, taunted with a line from the old Android build.",
+    "It is fair to the millisecond. Every strike is timed by its input event's own timestamp, not by the frame that happened to notice it, so frame rate can never decide a duel. The standoff is drawn at random each round, so counting does not help: the only way to win is to react.",
+    "Play side by side on one machine with Left Ctrl against Right Ctrl, or one gamepad each, or face the computer on Easy, Normal or Hard. The AI never cheats: it draws a reaction time from its difficulty's range and strikes exactly that long after the cue, never early and never by reading your input."
+  ],
+  "audience": [
+    { "title": "Couch rivals", "text": "Two players, one keyboard or two gamepads, best of three, and an argument about who really flinched." },
+    { "title": "Solo players", "text": "Three computer difficulties that react like a person would, so beating Hard means you are genuinely quick." },
+    { "title": "Fans of Samurai Kirby", "text": "The classic wait-for-the-signal duel, with blood, bitmap fonts and eleven painted arenas." },
+    { "title": "Unity developers", "text": "A compact, finished example of engine-free rules, data-driven tuning and scenes generated in code." }
+  ],
+  "features": [
+    { "title": "Timestamp-judged rounds", "text": "Reactions are measured from input event timestamps, so a dropped frame or a slow monitor never costs you a round." },
+    { "title": "An unreadable cue", "text": "The standoff is drawn uniformly from 3 to 6.5 seconds every round, and jumping the gun loses on the spot." },
+    { "title": "Local versus", "text": "Left Ctrl for the left fighter, Right Ctrl for the right, exactly as the original's Versus mode had them, or one gamepad per player." },
+    { "title": "Honest AI on three levels", "text": "Easy, Normal and Hard each draw a reaction time from their own range; the computer never sees your input." },
+    { "title": "Best of three, with a verdict", "text": "Matches end on a Victory or Game Over screen with the score and the fastest reaction of the match, then Retry or Continue." },
+    { "title": "The original's look and sound", "text": "Bushido Coda's intro, menu, five cosmetic fighters, eleven arenas, blood spray, fonts and sounds, imported straight from the GameMaker project." },
+    { "title": "Online duels", "text": "Host or join a duel over the network, judged by each player's own reaction to their own cue, so latency never decides the round." },
+    { "title": "Plays anywhere on your screen", "text": "The 640 x 480 frame letterboxes into any window, F1 toggles fullscreen, and mouse, keyboard, touch and gamepad all work." }
+  ],
+  "stepsTitle": "A round of QuickDuel",
+  "steps": [
+    { "title": "Get Ready", "text": "The fighters take their places and a 3-2-1 countdown runs." },
+    { "title": "The standoff", "text": "Nothing happens for somewhere between 3 and 6.5 seconds. Hold your nerve." },
+    { "title": "The cue", "text": "The screen flashes white and a blade is drawn." },
+    { "title": "Strike", "text": "Both players press. The faster reaction wins; anyone who pressed early has already lost." }
+  ],
+  "quickstart": {
+    "title": "Build and play it",
+    "text": "Open the folder in Unity 6000.4.3f1 once, then build the Windows player and launch it from PowerShell.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/Unity.Rea.QuickDuel.git\ncd Unity.Rea.QuickDuel\npowershell -File tools/build.ps1\npowershell -File play.ps1 -Sound"
+  },
+  "screenshots": [
+    { "src": "docs/parity/playthrough-clean-win.png", "caption": "A clean win: 150 ms against an opponent who never struck.", "alt": "QuickDuel duel scene in a green field with blood spray and a 150 ms reaction time" },
+    { "src": "docs/screenshots/parity-menu.png", "caption": "The Bushido Coda main menu: New Game, Versus, Credits, Quit and the computer's difficulty.", "alt": "Black main menu with the Bushido Coda logo, a katana and red brush-stroke buttons" },
+    { "src": "docs/screenshots/parity-duel.png", "caption": "Local versus on the savanna: 180 ms beats 250 ms.", "alt": "Two fighters in a savanna arena with reaction times of 180 ms and 250 ms" },
+    { "src": "docs/screenshots/parity-verdict.png", "caption": "The verdict screen names the match winner and the fastest reaction.", "alt": "Victory screen reading Left takes the match 2-1, fastest reaction 212 ms" },
+    { "src": "docs/parity/compare-intro.png", "caption": "The intro: Bushido Coda's parchment map and the story that opens the game.", "alt": "Two frames of the intro, a parchment map and the story text over it" }
+  ],
+  "stack": ["Unity 6", "C#", "URP", "Input System", "UI Toolkit", "NUnit"],
+  "ecosystem": {
+    "text": [
+      "QuickDuel is one of MindAttic's Unity.Rea games: faithful Unity 6 resurrections of older prototypes, rebuilt with an engine-free tested Core, tuning as validated data and scenes composed in code, with the original's gameplay kept and only its bugs fixed.",
+      "It runs on the shared MindAttic Unity kit: player profiles and settings from Unity.Shared, and online play from Unity.Multiplayer."
+    ],
+    "related": [
+      { "name": "Unity.Shared", "text": "Profiles, settings and the session mute" },
+      { "name": "Unity.Multiplayer", "text": "The networking kit behind online duels" },
+      { "name": "Unity.Rea.Ricochet", "text": "Bounce-shot tank artillery from the same era" },
+      { "name": "Unity.Rea.Hare", "text": "A robot rabbit shoot-'em-up in low orbit" }
+    ]
+  },
+  "status": {
+    "stage": "Complete",
+    "headline": "Feature-complete port; confirming the Release build",
+    "text": "Every part of the original's duel is rebuilt or dropped on purpose, and a full play-through is recorded in the repo. The last step is a deployed Windows Release player played end to end in every mode.",
+    "milestone": "A faithful, playable Windows Release build: intro, menu, a match in each mode, and the verdict screen."
+  },
+  "callToAction": "Think you are faster?"
+}
