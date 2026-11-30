@@ -1,4 +1,4 @@
-﻿---
+---
 layer: spec
 status: living
 ---
@@ -10,9 +10,10 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+A **product** in `docs/ECOSYSTEM.md` (Games): a Unity.Rea faithful port; owner rule: fix bugs only, never change the gameplay.
 A Unity 6 reaction duel rebuilt faithfully from the core of the owner's *Bushido Coda* (GameMaker, 2013): two duelists wait through an unreadable standoff and whoever strikes first after the cue wins. It is for the owner and friends, local on one keyboard or pad, against the computer, or online.
 
-The finished product is the original duel, faithfully reproduced (owner rule: fix bugs only, never change the gameplay), shipped as Windows players on R:, with its online PvP mode proven between two machines.
+The finished product is the original duel, faithfully reproduced (owner rule: fix bugs only, never change the gameplay), shipped as Installed Windows players, with its online PvP mode proven between two machines.
 
 ## 2. Scope boundary
 ### 2.1 In the product
@@ -20,7 +21,7 @@ The finished product is the original duel, faithfully reproduced (owner rule: fi
 - Local two-player and vs-computer play at three difficulties
 - The original art, arenas, fighters, staging, audio, fonts and front end
 - Online PvP from the Duel scene's Host / Join menu
-- Windows players on R:\MindAttic\Apps, headless launch for tooling
+- Installed Windows players\MindAttic\Apps, headless launch for tooling
 
 ### 2.2 Never in the product
 A request that lands here is closed wont-do, not filed as proposed.
@@ -216,22 +217,22 @@ Windows build, headless launch, opt-in options and the end-to-end check
 ### E4. Faithful port — UQD-T103 — MS-41
 Confirmed bugs fixed and a recorded Release play-through that matches the original
 
-#### F4.1 Port bug fixes — UQD-T105 — MS-41
+#### F4.1 Faithful play without bugs — UQD-T105 — MS-41
 Fix every confirmed bug without changing gameplay
 
 - **S4.1.1 Exhaustive bughunt** — UQD-T100 — MS-41 (task)
-  Hunt Unity.Rea.QuickDuel for real bugs (rooms, input, saves, edge cases) against docs/RECONSTRUCTION.md and fix every confirmed one without changing gameplay (owner rule: fix bugs only); any fix too big for this session goes to its own fix task under Port bug fixes
+  Hunt Unity.Rea.QuickDuel for real bugs (rooms, input, saves, edge cases) against docs/RECONSTRUCTION.md and fix every confirmed one without changing gameplay (owner rule: fix bugs only); any fix too big for this session goes to its own fix task under Faithful play without bugs
 
 #### F4.2 Release play-through — UQD-T106 — MS-41
 The deployed Release player played start to finish against RECONSTRUCTION
 
 - **S4.2.1 Release play-through** — UQD-T109 — MS-41 (task)
-  Play the Release player from R:\MindAttic\Apps\Unity.Rea.QuickDuel\Release start to finish (intro, menu, a match in every mode, victory and game over) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Port bug fixes for each gap
+  Play the Release player from R:\MindAttic\Apps\Unity.Rea.QuickDuel\Release start to finish (intro, menu, a match in every mode, victory and game over) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Faithful play without bugs for each gap
 
 ### E5. Windows release — UQD-T104 — MS-41
 Players deployed on R: and the owner sign-off
 
-#### F5.1 Players on R: — UQD-T107 — MS-41
+#### F5.1 Installed Windows players — UQD-T107 — MS-41
 Debug and Release players deploy to R:\MindAttic\Apps and launch
 
 - **S5.1.1 QuickDuel Debug and Release verified** — UQD-T102 — MS-41 (task)
@@ -264,14 +265,15 @@ Fit and finish, docs current, players redeployed to R:, owner sign-off of the fi
 Windows only. The original 640 by 480 frame letterboxed to any window (F1 fullscreen). Reaction times measured from input event timestamps, so the duel is fair at any frame rate. No accounts, no saved data beyond the shared profile, no secrets.
 
 ## 6. Interfaces and dependencies
+- Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): engine kits: Unity.Shared (profiles, settings, headless mode) and Unity.Multiplayer (online host and join); shipping: the shared run menu. Installed players require Unity.Shared's stable package (MAU-T25); online play requires Unity.Multiplayer release 3 (UM-T98).
 Unity 6 with URP and the Input System; com.mindattic.unity.shared (profiles, mute, headless launch); Unity.Multiplayer (online PvP); MindAttic.Agency's shared run menu (`run.ps1`) to deploy to R:. Nothing consumes it.
 
 ## 7. Release sequence
-1. **MS-41 — faithful playable port** (active, `docs/RELEASE.md`): UQD-T103 Faithful port (900), UQD-T104 Windows release (800). Bugs fixed, a recorded Release play-through, Windows players on R:, the owner's sign-off.
+1. **MS-41 — faithful playable port** (active, `docs/RELEASE.md`): UQD-T103 Faithful port (900), UQD-T104 Windows release (800). Bugs fixed, a recorded Release play-through, Installed Windows players, the owner's sign-off.
 2. **MS-130 — Unity.Rea.QuickDuel 1.1: online play verified** (planned, the finished product): UQD-T124 Online play verified (700), ending with polish and release (UQD-T128, 780). When it is reached, the product is finished.
 
 ## 8. Change log
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RECONSTRUCTION, charter, code and ticket history. Every built story is a closed ticket under a built epic. The one unbuilt capability the docs describe, the online mode (built, never proven between two machines), became planned milestone MS-130. For the owner: confirm that verifying online play is the right finish line. | MAT-T380 |
-
+| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 7 requires added (2 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |
