@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace Unity.Rea.QuickDuel
 {
@@ -13,11 +13,11 @@ namespace Unity.Rea.QuickDuel
         {
             get
             {
+                // The address field is a UI Toolkit TextField, not a GameObject: the EventSystem only ever selects
+                // the panel's own PanelEventHandler, so the field it is actually editing is its panel's own focus.
                 var selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
-                if (selected == null)
-                    return false;
-                var field = selected.GetComponent<InputField>();
-                return field != null && field.isFocused;
+                var handler = selected != null ? selected.GetComponent<PanelEventHandler>() : null;
+                return handler != null && handler.panel?.focusController.focusedElement is TextField;
             }
         }
 
