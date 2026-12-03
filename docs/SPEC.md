@@ -21,7 +21,7 @@ The finished product is the original duel, faithfully reproduced (owner rule: fi
 - Local two-player and vs-computer play at three difficulties
 - The original art, arenas, fighters, staging, audio, fonts and front end
 - Online PvP from the Duel scene's Host / Join menu
-- Installed Windows players\MindAttic\Apps, headless launch for tooling
+- An installed Release Windows player at `<Release folder>\Unity.Rea.QuickDuel`, headless launch for tooling
 
 ### 2.2 Never in the product
 A request that lands here is closed wont-do, not filed as proposed.
@@ -227,22 +227,22 @@ Fix every confirmed bug without changing gameplay
 The deployed Release player played start to finish against RECONSTRUCTION
 
 - **S4.2.1 Release play-through** — UQD-T109 — MS-41 (task)
-  Play the Release player from R:\MindAttic\Apps\Unity.Rea.QuickDuel\Release start to finish (intro, menu, a match in every mode, victory and game over) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Faithful play without bugs for each gap
+  Play the Release player from <Release folder>\Unity.Rea.QuickDuel start to finish (intro, menu, a match in every mode, victory and game over) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Faithful play without bugs for each gap
 
 ### E5. Windows release — UQD-T104 — MS-41
-Players deployed on R: and the owner sign-off
+Release player deployed and the owner sign-off
 
 #### F5.1 Installed Windows players — UQD-T107 — MS-41
-Debug and Release players deploy to R:\MindAttic\Apps and launch
+The Release player deploys to the Release folder and launches
 
-- **S5.1.1 QuickDuel Debug and Release verified** — UQD-T102 — MS-41 (task)
-  Verify the Unity.Rea.QuickDuel R: deploy (UQD-T101 moved it): run.ps1 -Redeploy, Run Debug (Development player) and Run Release each start from R:\MindAttic\Apps\Unity.Rea.QuickDuel\{Debug,Release}, and no copy of its player remains outside R:\MindAttic\Apps (delete a confirmed leftover, nothing else). Outcome: both players launch and no other copy exists
+- **S5.1.1 QuickDuel Release verified** — UQD-T102 — MS-41 (task)
+  Verify the Unity.Rea.QuickDuel deploy: run.ps1 -Redeploy, then Run Release starts the player from <Release folder>\Unity.Rea.QuickDuel and Run Debug opens the project in the Unity Editor, and no other copy of its player remains (delete a confirmed leftover, nothing else). Outcome: the Release player launches and no other copy exists
 
 #### F5.2 Owner sign-off — UQD-T108 — MS-41
 The owner plays the Release player end to end
 
 - **S5.2.1 Owner plays Release** — UQD-T110 — MS-41 (task)
-  OWNER ACTION, not for agents: play the Release player from R:\MindAttic\Apps\Unity.Rea.QuickDuel\Release end to end (intro, menu, a match in every mode, victory and game over) and sign off the faithful-port milestone, or file what is wrong
+  OWNER ACTION, not for agents: play the Release player from <Release folder>\Unity.Rea.QuickDuel end to end (intro, menu, a match in every mode, victory and game over) and sign off the faithful-port milestone, or file what is wrong
 
 ### E6. Online play verified — UQD-T124 — MS-130
 Online play, already built (Online PvP from the Duel scene's Host / Join menu (OnlineDuelMenu over Unity.Multiplayer), one IDuelAuthority path for local and online rounds), proven between two machines and released as 1.1
@@ -256,17 +256,17 @@ A host and a joining player on two machines play a full session by the original'
   As the owner, an online session plays by exactly the rules of local play, so the port stays faithful online. Acceptance: given the same inputs, when played locally and online, then outcomes match docs/RECONSTRUCTION.md; any difference is a bug, recorded and filed as a fix task.
 
 #### F6.2 Polish and release 1.1 — UQD-T128 — MS-130
-Fit and finish, docs current, players redeployed to R:, owner sign-off of the finished product
+Fit and finish, docs current, Release player redeployed, owner sign-off of the finished product
 
 - **S6.2.1 Redeploy, docs current, sign-off** — UQD-T129 — MS-130 (after UQD-T127)
-  As the owner, the 1.1 players are redeployed to R:\MindAttic\Apps\Unity.Rea.QuickDuel, docs/overview.md, BIBLE and RECONSTRUCTION describe the online mode as verified, and I sign off the finished product. Acceptance: given the redeployed Release player, when the owner plays local and online sessions, then the owner signs off or files what is wrong (owner action for the sign-off).
+  As the owner, the 1.1 Release player is redeployed to <Release folder>\Unity.Rea.QuickDuel, docs/overview.md, BIBLE and RECONSTRUCTION describe the online mode as verified, and I sign off the finished product. Acceptance: given the redeployed Release player, when the owner plays local and online sessions, then the owner signs off or files what is wrong (owner action for the sign-off).
 
 ## 5. Non-functional requirements
 Windows only. The original 640 by 480 frame letterboxed to any window (F1 fullscreen). Reaction times measured from input event timestamps, so the duel is fair at any frame rate. No accounts, no saved data beyond the shared profile, no secrets.
 
 ## 6. Interfaces and dependencies
 - Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): engine kits: Unity.Shared (profiles, settings, headless mode) and Unity.Multiplayer (online host and join); shipping: the shared run menu. Installed players require Unity.Shared's stable package (MAU-T25); online play requires Unity.Multiplayer release 3 (UM-T98).
-Unity 6 with URP and the Input System; com.mindattic.unity.shared (profiles, mute, headless launch); Unity.Multiplayer (online PvP); MindAttic.Agency's shared run menu (`run.ps1`) to deploy to R:. Nothing consumes it.
+Unity 6 with URP and the Input System; com.mindattic.unity.shared (profiles, mute, headless launch); Unity.Multiplayer (online PvP); MindAttic.Agency's shared run menu (`run.ps1`) to deploy to the Release folder. Nothing consumes it.
 
 ## 7. Release sequence
 1. **MS-41 — faithful playable port** (active, `docs/RELEASE.md`): UQD-T103 Faithful port (900), UQD-T104 Windows release (800). Bugs fixed, a recorded Release play-through, Installed Windows players, the owner's sign-off.
