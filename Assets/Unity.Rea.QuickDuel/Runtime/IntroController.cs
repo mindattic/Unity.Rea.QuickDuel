@@ -241,6 +241,10 @@ namespace Unity.Rea.QuickDuel
         {
             if (Scene.Typed != shownTyped)
             {
+                // Not the original's: a soft key tap for each visible character typed out.
+                var typed = Scene.TypedText;
+                if (shownTyped >= 0 && Scene.Typed > shownTyped && typed.Length > 0 && !char.IsWhiteSpace(typed[typed.Length - 1]))
+                    SynthSfx.Play(SynthSfx.Type);
                 shownTyped = Scene.Typed;
                 text.text = Scene.TypedText;
             }

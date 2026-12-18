@@ -74,6 +74,7 @@ namespace Unity.Rea.QuickDuel
         {
             if (controller.IsOnline || (verdict != null && verdict.Shown))
                 return false;
+            SynthSfx.Play(SynthSfx.Back);
             Leave?.Invoke(MenuScene);
             return true;
         }

@@ -190,6 +190,7 @@ namespace Unity.Rea.QuickDuel
             buttonLabel.text = screen.Button.Label;
             overlay.style.display = DisplayStyle.Flex;
             overlay.BringToFront();
+            SynthSfx.Play(SynthSfx.Gong);
             Draw();
         }
 

@@ -95,6 +95,14 @@ namespace Unity.Rea.QuickDuel
             if (result.Outcome != DuelOutcome.NoStrike)
                 Play(Slash, slash);
 
+            // Not the original's: the outcomes it left without a sound of their own.
+            if (result.Outcome == DuelOutcome.EarlyStrike)
+                PlaySynth(SynthSfx.Fault);
+            else if (result.Outcome == DuelOutcome.Tie)
+                PlaySynth(SynthSfx.Clash);
+            else if (result.Outcome == DuelOutcome.NoStrike)
+                PlaySynth(SynthSfx.Hush);
+
             // determine_winner.gml: sfx_victory for the left duelist's win, sfx_defeat for the right's.
             // Silent on NoStrike and Tie, where Winner is null.
             // Heard from this machine's seat: online that is the side it plays (UQD-T21), locally the left.
@@ -109,6 +117,12 @@ namespace Unity.Rea.QuickDuel
         {
             DrumrollPlaying = false;
             loop.Stop();
+        }
+
+        private void PlaySynth(string cue)
+        {
+            Played.Add(cue);
+            SynthSfx.Play(cue);
         }
 
         private void Play(string name, AudioClip clip)

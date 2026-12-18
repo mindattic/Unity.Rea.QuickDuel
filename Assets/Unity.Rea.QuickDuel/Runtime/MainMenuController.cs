@@ -441,6 +441,7 @@ namespace Unity.Rea.QuickDuel
             var open = Menu.CreditsOpen;
             if (shownCredits != open)
             {
+                if (shownCredits == true) SynthSfx.Play(SynthSfx.Back);
                 shownCredits = open;
                 // The room's own drawing stands down under the credits; the blood scrolls on through the shade.
                 var menuShown = open ? DisplayStyle.None : DisplayStyle.Flex;
