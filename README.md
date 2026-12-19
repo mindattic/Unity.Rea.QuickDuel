@@ -2,7 +2,7 @@
 # Unity.Rea.QuickDuel
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/unity-rea-quickduel/)**
+[![Unity.Rea.QuickDuel tour](https://mindattic.com/projects/unity-rea-quickduel/shots/unity-rea-quickduel-shot-00.jpg)](https://mindattic.com/projects/unity-rea-quickduel/)
 <!-- /mindattic:showcase -->
 
 Two duelists wait. The moment comes. Whoever strikes first wins.
