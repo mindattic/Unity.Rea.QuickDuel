@@ -1,6 +1,10 @@
 <!-- mindattic:readme-pointer v1 | Generated from MindAttic.Agency/shared/readme-pointer (MAT-T355). The documentation lives on the MindAttic wiki; this repo's former README is docs/overview.md, which the wiki uses as its front page. Edit docs/, not this file. -->
 # Unity.Rea.QuickDuel
 
+<!-- mindattic:showcase -->
+**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/unity-rea-quickduel/)**
+<!-- /mindattic:showcase -->
+
 Two duelists wait. The moment comes. Whoever strikes first wins.
 
 ## [Read the documentation &rarr;](https://mindattic.com/wiki/docs/index.php?title=Unity.Rea.QuickDuel)
